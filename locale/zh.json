@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "科研会话编排",
+    "description": "把 lead、reviewer、gpu 组织为三个独立普通顶层 Session。start 后 lead 自动成为 coordinator，只写代码、派任务和与用户沟通；reviewer 每个评审交付物必须新派 fresh 零先验子会话，禁止 fork 或复用；gpu 所有实验任务必须派子 agent。提供 durable 路由、可恢复 outbox、revision 门禁、结构化 review findings、四档车道、僵局/User Ruling 审计、跨会话交接模板和 GPU 授权核验。在普通顶层 Session 调用 research_orchestration_start；需要 cwd、完整 provider/model 和非空 preset，两角色实际 ack 并经 recover 才 ready。EXPLORE_SMALL_N 按用户裁定探索先测后评（非 Holdout N<=32），N>32 或正式结论仍须全门禁。accepted 不代表完成，STOP/HOLD/closeout 不证明远程停止。角色纪律是可审计工作流约束，不是全工具硬隔离。本版不含真实 GPU 执行器；DSH 右侧栏科研看板 tab 已接入。另完整纳入上游六份技能、五枚 Python 体检脚本与科研看板数据层，并提供 research_audit、research_dashboard、research_library 三个工具。"
+  }
+}

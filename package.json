@@ -1,0 +1,61 @@
+{
+  "name": "@local/llm-research-orchestration",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Durable three-session research orchestration for DeepSeek Harness.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./client": "./client/index.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "docs/antigravity",
+    "vendor",
+    "icon.svg",
+    "client"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "check:linked-resolution": "node scripts/check-linked-resolution.mjs",
+    "check:runtime": "node scripts/check-runtime.mjs",
+    "check": "npm run check:syntax && npm run check:manifest && npm test"
+  },
+  "engines": {
+    "dsh": "0.2.2-rc.5"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-storage-domain": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-storage-domain": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,43 @@
+Third-Party MIT License Notices — Yuan1z0825/nature-skills
+===============================================================
+
+Certain methodologies, checklists, and templates adapted in `llm-research`
+originate from sub-skills declared under the MIT License in:
+
+  Repository: https://github.com/Yuan1z0825/nature-skills
+  Commit:     3f036d8
+
+Specifically:
+1. `skills/nature-proposal-writer` (`license: MIT`)
+   Adapted for ML/LLM research framing, commitment-tier calibration, section
+   forbidden-claim contracts, and Chinese anti-slop guidelines in:
+   - `skills/research-novelty-and-framing-audit/references/proposal_and_antislop.md`
+
+2. `skills/nature-experiment-log` (`license: MIT`, `author: Jiahao8595`)
+   Adapted for ML/LLM anomaly logging and ambiguity-clarification rules in:
+   - `skills/research-novelty-and-framing-audit/references/notion_workspace_blueprint.md`
+   - `skills/colab-gpu-experiment-ops/SKILL.md`
+   - `skills/multi-session-research-ops/references/handoff_templates.md`
+
+MIT License
+-----------
+
+Copyright (c) Yuan1z0825/nature-skills contributors and Jiahao8595
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, either express
+or implied, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

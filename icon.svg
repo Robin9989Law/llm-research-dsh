@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>Three research sessions with a verified gate</title>
+  <g fill="none" stroke="#52748c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 12.5 16 16M25 12.5 20 16M12 25l4-3M24 25l-4-3"/>
+  </g>
+  <g fill="#7296ad">
+    <circle cx="9" cy="10" r="4"/>
+    <circle cx="27" cy="10" r="4"/>
+    <circle cx="9" cy="27" r="4"/>
+  </g>
+  <path d="M18 13.2 26 16v5.1c0 4.7-3.2 7.8-8 9.7-4.8-1.9-8-5-8-9.7V16l8-2.8Z" fill="#355f78"/>
+  <path d="m14.3 21.2 2.4 2.4 5.1-5.2" fill="none" stroke="#d7e6c5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

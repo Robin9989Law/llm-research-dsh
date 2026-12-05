@@ -1,0 +1,51 @@
+% Attribution: Adapted from Yuan1z0825/nature-skills (skills/nature-response/templates/revised-manuscript-redline.tex) @ 3f036d8 under Apache License 2.0.
+% Modifications: Adapted section structure for ML/LLM manuscripts (Abstract, Introduction, Method, Experiments, Limitations and Discussion) and aligned with audit_rebuttal.py --redline stripping.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+
+\newcommand{\revised}[1]{\textcolor{red}{#1}}
+\newcommand{\deletedtext}[1]{\textcolor{red}{\sout{#1}}}
+
+% Use this file as a marked copy of the original submission.
+% Wrap added or modified text in \revised{...} and deleted text in \deletedtext{...}.
+% Keep the clean submission manuscript separate and verify equivalence via:
+%   audit_rebuttal.py --manuscript clean.tex --response response.tex --redline this.tex
+
+\title{Marked Revised Manuscript\\
+\large Manuscript title to be supplied}
+\author{Author list to be supplied}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Abstract}
+
+Original abstract text to be supplied. Example revised sentence:
+\revised{This sentence reflects a verified revision in the abstract and is marked in red.}
+
+\section{Introduction}
+
+Original introduction text to be supplied.
+\deletedtext{Removed overclaiming sentence from the prior submission.}
+
+\section{Method}
+
+Original method text and algorithmic specification to be supplied.
+
+\section{Experiments}
+
+Original experimental setup, baselines, and statistical results to be supplied.
+
+\section{Limitations and Discussion}
+
+Original limitations, failure modes, and discussion text to be supplied.
+
+\end{document}

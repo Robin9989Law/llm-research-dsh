@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+reviews/
+.DS_Store
+*.tgz
+*.log
+coverage/
+.pytest_cache/
+__pycache__/
+*.pyc
