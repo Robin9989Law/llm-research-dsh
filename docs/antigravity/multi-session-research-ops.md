@@ -1,6 +1,6 @@
 # 三会话科研编排（DSH 适配版）
 
-来源：`https://github.com/Robin9989Law/llm-research`，revision `ff6a962923dc2e025ae1f7f4b5b08377b895ce24`，`skills/multi-session-research-ops/SKILL.md`。本文件只做 DSH 工具与术语映射，不改变上游科研纪律。
+来源：`https://github.com/Robin9989Law/llm-research`，revision `623493843eeed568a43cdb65c0037907dafc8dc0`，`skills/multi-session-research-ops/SKILL.md`。本文件只做 DSH 工具与术语映射，不改变上游科研纪律。
 
 ## 1. 三个主窗口
 

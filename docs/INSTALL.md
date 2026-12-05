@@ -2,7 +2,7 @@
 
 ## 版本与当前状态
 
-目标版本 **1.2.0**（Antigravity 全功能迁移）。1.2.0 在 1.1.0 角色/门禁/探索车道基础上，完整纳入上游六份技能、五枚 Python 体检脚本与科研看板数据层；完整证据见 `docs/ACCEPTANCE.md`。
+目标版本 **1.2.1**（同步上游 v0.13.2 技能更新）。1.2.1 在 1.2.0 全能力迁移基础上，更新三份技能、上游 dashboard/plugin 版本，并保留 DSH 的只读审计与 argparse 防缩写修复；完整证据见 `docs/ACCEPTANCE.md`。
 
 当前 Desktop profile 的安装路径为：
 
@@ -24,7 +24,7 @@
 
 本地目录直接安装可能被 pnpm 当作 `link:` 接入，不为 linked target 安装 `zod`，表现为 `Cannot find package 'zod'`。tarball 安装会带入普通 dependency；三个 DSH API 包由 Host 的 peer resolution 提供。不要手改 profile 的 `package.json` 或 `node_modules`。
 
-本次评审 tarball 的稳定副本保存在 `artifacts/llm-research-orchestration-1.2.0.tgz`，SHA-256 记录在 `artifacts/SHA256SUMS`。1.0.0/1.1.0 旧包仍保留用于回滚对照。
+本次评审 tarball 的稳定副本保存在 `artifacts/llm-research-orchestration-1.2.1.tgz`，SHA-256 记录在 `artifacts/SHA256SUMS`。1.0.0/1.1.0 旧包仍保留用于回滚对照。
 
 ## 角色纪律
 

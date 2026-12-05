@@ -2,7 +2,7 @@
 
 日期：2026-12-05  
 上游：`https://github.com/Robin9989Law/llm-research`  
-上游 revision：`ff6a962923dc2e025ae1f7f4b5b08377b895ce24`  
+上游 revision：`623493843eeed568a43cdb65c0037907dafc8dc0`  
 当前版本：`llm-research-dsh@1.0.0` → 目标 `1.1.0`  
 用户裁定：`EXPLORE_SMALL_N` 采用上游“探索先测后评”，不要求前置 gate。
 

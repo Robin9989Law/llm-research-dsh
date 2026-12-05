@@ -1,7 +1,7 @@
 {
   "name": "llm-research",
   "displayName": "LLM 科研全流程严选",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "logo": "assets/logo.png",
   "description": "面向 ML/LLM 科研的端到端防坑与审计工具包：涵盖 6 个分阶段专职技能、5 个零依赖 Python 标准库体检脚本、显卡指纹隔离预计算、右侧栏中文科研驾驶舱看板（MCP App），以及投稿前 3 路模拟审稿与互盲返修打包。",
   "repository": "https://github.com/Robin9989Law/llm-research",

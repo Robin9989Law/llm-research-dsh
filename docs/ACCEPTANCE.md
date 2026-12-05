@@ -73,6 +73,17 @@
 - 已程序化核对安装资源、locale、icon 结构与 SHA-256；不能据此声称视觉验收通过。
 - 未运行真实 GPU 任务；未验证远程停止、资源隔离或 GPU 全工具硬隔离。这些仍属于明确非目标。
 
+## 1.2.1 上游技能同步（2026-12-05）
+
+- 上游：`https://github.com/Robin9989Law/llm-research`，revision `623493843eeed568a43cdb65c0037907dafc8dc0`，version `0.13.2`。
+- 更新三份技能：`colab-gpu-experiment-ops`（失败即定位全链路诊断探针）、`experiment-redline-audit`（零二轮补探与自研探针审计）、`research-novelty-and-framing-audit`（卡点破局跨路线文献检索）。
+- 同步 `dashboard/__init__.py` 与 `plugin.json` 的 `0.13.2` 版本号；`VENDOR.md` 记录新 revision。
+- 保留 DSH 侧修复：5 个顶层 parser 与 12 个子命令 parser 的 `allow_abbrev=False`、wrapper 危险参数前缀阻断。
+- tarball `artifacts/llm-research-orchestration-1.2.1.tgz`，79 文件，SHA-256 `beb2e0d85d71eb1d294562703af2a2b329c6145edf862233c519f826f156c82b`。
+- shipped 源码树（排除 `tests/`、`reviews/`、`artifacts/`、`node_modules/`、`docs/ACCEPTANCE.md`）SHA-256 `58cd2803c78e614c29e2fcd24050e8c29222019c78dc7ecc2be3795eb16fb861`。
+- `npm run check`：66/66、0 skip；`check:runtime`：9 tools 三阶段通过。
+- 本次是上游同步，**未重开三角色独立 GO_CLOSEOUT 复审**；1.2.0 的 closeout 不覆盖 1.2.1。既有残余边界（148 pytest 未整体移植、hooks/MCP 未自动挂载、看板视觉未实测、collector 写注册表、CLI 负例覆盖 1/12）不变。
+
 ## 1.2.0 全能力迁移
 
 - `vendor/llm-research/` 纳入上游 52 个文件：6 份 `SKILL.md` 及 references/templates/scripts、5 枚 Python 体检 CLI、dashboard collector/server/bridge/assets、`rules/AGENTS.md`、global rules、`plugin.json`、`hooks.json`、`mcp_config.json` 与全部第三方许可证。

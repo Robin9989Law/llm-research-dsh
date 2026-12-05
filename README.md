@@ -2,9 +2,9 @@
 
 一个纯 Host 的 DeepSeek Harness 插件 bundle，把当前普通顶层 Session 作为 `lead`，创建并恢复独立的 `reviewer` 与 `gpu` 普通顶层 Session。三者使用相同 cwd；当 lead 有唯一直接 Workspace 成员关系时，角色也必须核验为该 Workspace 的直接成员。
 
-本版适配 **DSH 0.2.2-rc.5**，版本 **1.2.0**。它把用户 Antigravity `llm-research` 插件的三会话科研规则迁移到 DSH：角色分工、fresh 零先验盲审、四问签发、复审锁、两轮僵局熔断、User Ruling、四档车道、GPU 四状态、保活/防回收与交接模板。包含 Host 工具与 DSH 右侧栏科研看板 Client tab；不含真实 GPU 执行器、自定义 Session event 或 monkey-patch。
+本版适配 **DSH 0.2.2-rc.5**，版本 **1.2.1**（同步上游 v0.13.2 的失败定位探针、跨路线文献检索与自检技能更新）。它把用户 Antigravity `llm-research` 插件的三会话科研规则迁移到 DSH：角色分工、fresh 零先验盲审、四问签发、复审锁、两轮僵局熔断、User Ruling、四档车道、GPU 四状态、保活/防回收与交接模板。包含 Host 工具与 DSH 右侧栏科研看板 Client tab；不含真实 GPU 执行器、自定义 Session event 或 monkey-patch。
 
-上游来源：`https://github.com/Robin9989Law/llm-research`，revision `ff6a962923dc2e025ae1f7f4b5b08377b895ce24`。适配资源在 `docs/antigravity/`，完整 MIT notice 随包分发。
+上游来源：`https://github.com/Robin9989Law/llm-research`，revision `623493843eeed568a43cdb65c0037907dafc8dc0`。适配资源在 `docs/antigravity/`，完整 MIT notice 随包分发。
 
 ## 角色纪律
 
@@ -93,7 +93,7 @@ gate 可选 `review` 字段；正式评审应填写，旧调用可省略。缺�
 
 ## 完整 Antigravity 能力
 
-`vendor/llm-research/` 逐文件纳入上游 `ff6a9629…` 的科研资产：
+`vendor/llm-research/` 逐文件纳入上游 `6234938…` 的科研资产：
 
 - 六份 `SKILL.md`：立题查新、实验红线/统计/图表、Colab GPU 运维、三会话编排、论文写作、模拟审稿返修；
 - 五枚零依赖 Python 体检脚本：`audit_paper_card.py`、`audit_dataset.py`、`audit_stats.py`、`audit_paper.py`、`audit_rebuttal.py`；

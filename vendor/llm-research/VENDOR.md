@@ -1,9 +1,9 @@
 # Vendored upstream: llm-research
 
 - Source: https://github.com/Robin9989Law/llm-research
-- Revision: ff6a962923dc2e025ae1f7f4b5b08377b895ce24
-- Upstream version: 0.13.1
-- Vendored on: 2026-12-05
+- Revision: 623493843eeed568a43cdb65c0037907dafc8dc0
+- Upstream version: 0.13.2
+- Vendored on: 2026-12-05 (updated from ff6a962 / 0.13.1)
 
 This directory contains the upstream skill manuals, references, templates, Python audit
 CLIs, dashboard collector/server/assets, rule texts, and third-party license notices.
@@ -14,4 +14,6 @@ Licenses: see `THIRD_PARTY_LICENSES/`; upstream MIT notice is also mirrored unde
 `docs/antigravity/licenses/nature-skills-MIT-notices.txt`.
 
 The Python audit tools are read-only unless an upstream command explicitly writes
-(e.g. `--write-macros`); the DSH wrapper blocks the known write/record-holdout flags.
+(e.g. `--write-macros`); the DSH wrapper blocks the known write/record-holdout flags,
+and the five audit CLIs are patched with `allow_abbrev=False` on their top-level and
+subcommand parsers so abbreviated dangerous flags cannot be resolved.
