@@ -223,6 +223,7 @@ export class FakeSessionController {
     this.sessions = new Map()
     this.createCalls = []
     this.renameCalls = []
+    this.operations = []
     this.promptCalls = []
     this.eventsCalls = []
     this.createHook = null
@@ -239,6 +240,7 @@ export class FakeSessionController {
   }
 
   async create(request) {
+    this.operations.push({ op: 'create', sessionId: request.sessionId })
     this.createCalls.push(structuredClone(request))
     this.createdIds.push(request.sessionId)
     if (this.createHook !== null) {
@@ -262,6 +264,7 @@ export class FakeSessionController {
   }
 
   async rename(request) {
+    this.operations.push({ op: 'rename', sessionId: request.sessionId, title: request.title })
     this.renameCalls.push(structuredClone(request))
     const session = this.sessions.get(request.sessionId)
     if (session === undefined) throw notFound(request.sessionId)

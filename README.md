@@ -2,13 +2,14 @@
 
 一个纯 Host 的 DeepSeek Harness 插件 bundle，把当前普通顶层 Session 作为 `lead`，创建并恢复独立的 `reviewer` 与 `gpu` 普通顶层 Session。三者使用相同 cwd；当 lead 有唯一直接 Workspace 成员关系时，角色也必须核验为该 Workspace 的直接成员。
 
-本版适配 **DSH 0.2.2-rc.5**，版本 **1.2.1**（同步上游 v0.13.2 的失败定位探针、跨路线文献检索与自检技能更新）。它把用户 Antigravity `llm-research` 插件的三会话科研规则迁移到 DSH：角色分工、fresh 零先验盲审、四问签发、复审锁、两轮僵局熔断、User Ruling、四档车道、GPU 四状态、保活/防回收与交接模板。包含 Host 工具与 DSH 右侧栏科研看板 Client tab；不含真实 GPU 执行器、自定义 Session event 或 monkey-patch。
+本版适配 **DSH 0.2.2-rc.5**，版本 **1.2.2**（1.2.1 同步上游 v0.13.2 的失败定位探针、跨路线文献检索与自检技能更新；1.2.2 增加 `coordinator` 会话命名与先改名后建评审会话）。它把用户 Antigravity `llm-research` 插件的三会话科研规则迁移到 DSH：角色分工、fresh 零先验盲审、四问签发、复审锁、两轮僵局熔断、User Ruling、四档车道、GPU 四状态、保活/防回收与交接模板。包含 Host 工具与 DSH 右侧栏科研看板 Client tab；不含真实 GPU 执行器、自定义 Session event 或 monkey-patch。
 
 上游来源：`https://github.com/Robin9989Law/llm-research`，revision `623493843eeed568a43cdb65c0037907dafc8dc0`。适配资源在 `docs/antigravity/`，完整 MIT notice 随包分发。
 
 ## 角色纪律
 
 - lead 在 `start` 后自动成为 **coordinator**：只负责代码实现或派编码子 agent、任务调度和用户沟通；严禁在本会话评审、盲审、签 gate 或代替 reviewer/gpu 审查/实验。
+- `start` 会先把 lead 会话改名为 `coordinator · <项目名>`，再创建 `reviewer · <项目名>` 和 `gpu · <项目名>`；项目名取 cwd basename，控制字符和多余空白会被规范化。
 - reviewer 主上下文只派发、汇总、维护 `reviews/*.md` 和签 gate。每个交付物/复审必须新派一个 fresh `subagent` 做盲审；禁止复用旧子会话，禁止用 `subagent_fork` 做盲审，禁止主上下文亲自读码/跑测。
 - gpu 主上下文只做 verify（车道需要时）、派发实验子 agent、汇总结果；同步、0-GPU Pre-Sync、冒烟/全量、回拉与核验全部由子 agent 执行。
 - 三角色默认简体中文大白话；正式 `.tex` 才切换学术表达。角色指令由动态 system prompt 和 bootstrap 注入；reviewer/gpu 主窗口另有 Agent-scoped tool guard，禁止直接 read/bash/terminal/run_code/workflow（reviewer 还禁止 `subagent_fork`），允许读取包内 `docs/antigravity/**`，子 agent 不受限。它是主窗口工作流约束，不是 GPU 全工具硬隔离。

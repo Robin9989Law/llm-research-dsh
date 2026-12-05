@@ -76,7 +76,7 @@ export function createToolDefinitions(orchestrator) {
   return [
     defineTool({
       name: 'research_orchestration_start',
-      description: 'Create or resume the current lead Session’s durable reviewer/gpu run using preallocated top-level Session ids. Uses the current Session cwd/provider/model/preset; select them before calling. This makes the current lead the coordinator.',
+      description: 'Create or resume the current lead Session’s durable reviewer/gpu run using preallocated top-level Session ids. Renames the lead to coordinator · <project> before creating reviewer/gpu Sessions. Uses the current Session cwd/provider/model/preset; select them before calling. This makes the current lead the coordinator.',
       parameters: {},
       output: jsonOutput,
       execute: (args, exec) => orchestrator.start(args, exec),

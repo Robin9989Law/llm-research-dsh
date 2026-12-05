@@ -1,6 +1,6 @@
 {
   "name": "@local/llm-research-orchestration",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "description": "Durable three-session research orchestration for DeepSeek Harness.",
   "type": "module",

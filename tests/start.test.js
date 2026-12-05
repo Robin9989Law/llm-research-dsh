@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createHarness, startActive, FakeSession, FakeWorkspace, M, N } from './helpers/fake.js'
+import { createHarness, startActive, FakeSession, FakeWorkspace, LEAD_ID, M, N } from './helpers/fake.js'
 
 test('start preallocates ids, serializes reentry, and creates two independent ordinary Sessions once', async () => {
   const h = await createHarness()
@@ -28,6 +28,33 @@ test('start preallocates ids, serializes reentry, and creates two independent or
   assert.equal(left.roles.gpu.readyAt, null)
   assert.notEqual(left.roles.reviewer.bootstrapAcceptedAt, null)
   assert.equal(left.roles.reviewer.ackAcceptedAt, null)
+})
+
+test('start renames the lead coordinator before creating role Sessions and uses role/project/run titles', async () => {
+  const h = await createHarness()
+  const active = await h.orchestrator.start({}, h.exec())
+  assert.equal(active.status, 'active')
+  const first = h.sessionController.operations[0]
+  assert.equal(first.op, 'rename')
+  assert.equal(first.sessionId, LEAD_ID)
+  assert.match(first.title, /^coordinator · work$/)
+  const createIndexes = h.sessionController.operations
+    .map((operation, index) => operation.op === 'create' ? index : -1)
+    .filter(index => index >= 0)
+  assert.equal(createIndexes.length, 2)
+  assert.ok(createIndexes.every(index => index > 0), 'both role Sessions are created after the lead rename')
+  const titles = h.sessionController.renameCalls.map(call => call.title)
+  assert.match(titles[0], /^coordinator · work$/)
+  assert.match(titles[1], /^reviewer · work$/)
+  assert.match(titles[2], /^gpu · work$/)
+})
+
+test('role titles normalize control characters and whitespace in the project name', async () => {
+  const h = await createHarness({ leadOptions: { cwd: '/tmp/My  Project\u0001' } })
+  await h.orchestrator.start({}, h.exec())
+  assert.equal(h.sessionController.renameCalls[0].title, 'coordinator · My Project')
+  assert.equal(h.sessionController.renameCalls[1].title, 'reviewer · My Project')
+  assert.equal(h.sessionController.renameCalls[2].title, 'gpu · My Project')
 })
 
 test('Workspace 0/1/multiple/path mismatch rules are exact and direct membership precedes active', async () => {
@@ -108,7 +135,7 @@ test('planned-existing with an unexplained turn fails closed without rename, boo
   assert.equal(result.status, 'degraded')
   assert.match(result.degradedReason, /planned stage|ownership|turn/i)
   assert.equal(h.sessionController.createCalls.length, 1)
-  assert.equal(h.sessionController.renameCalls.length, 0)
+  assert.equal(h.sessionController.renameCalls.filter(call => call.sessionId !== LEAD_ID).length, 0)
   assert.equal(h.sessionController.promptCalls.length, beforePrompts)
 })
 
@@ -136,8 +163,8 @@ test('attach failure and attach-durable/response-lost both recover by direct mem
 test('rename failure retains the stage and recover reuses the same role/model/bootstrap ids', async () => {
   const h = await createHarness()
   let once = true
-  h.sessionController.renameHook = () => {
-    if (once) {
+  h.sessionController.renameHook = ({ request }) => {
+    if (once && request.title.startsWith('reviewer ')) {
       once = false
       throw new Error('rename failed')
     }

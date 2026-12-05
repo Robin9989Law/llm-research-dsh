@@ -13,7 +13,7 @@ assert.equal(manifest.type, 'module')
 assert.equal(manifest.private, true)
 assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
 assert.equal(manifest.engines.dsh, '0.2.2-rc.5')
-assert.equal(manifest.version, '1.2.1')
+assert.equal(manifest.version, '1.2.2')
 const dshPackages = {
   '@deepseek-ai/dsh-agent': '0.2.2-rc.5',
   '@deepseek-ai/dsh-storage-domain': '0.2.2-rc.5',

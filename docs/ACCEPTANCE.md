@@ -73,6 +73,15 @@
 - 已程序化核对安装资源、locale、icon 结构与 SHA-256；不能据此声称视觉验收通过。
 - 未运行真实 GPU 任务；未验证远程停止、资源隔离或 GPU 全工具硬隔离。这些仍属于明确非目标。
 
+## 1.2.2 会话命名与创建顺序（2026-12-05）
+
+- `research_orchestration_start` 现在先把 lead 会话改名为 `coordinator · <项目名>`，随后才创建 reviewer/gpu Session；角色标题统一为 `reviewer · <项目名>`、`gpu · <项目名>`。
+- 项目名取 cwd basename，去掉控制字符、折叠空白并限制长度；`start` 的恢复路径也会在创建角色前重试改名。
+- 测试新增“先改 coordinator、再创建两个角色”的操作顺序断言，以及控制字符/空白规范化断言；`npm run check` 68/68、0 skip。
+- tarball `artifacts/llm-research-orchestration-1.2.2.tgz`，79 文件，SHA-256 `cca57df5408ad125a37894d15d7586f24bbd794f7fd786752dd231e63d126bff`。
+- shipped 源码树（排除 `tests/`、`reviews/`、`artifacts/`、`node_modules/`、`docs/ACCEPTANCE.md`）SHA-256 `062f61c9ca59e8c0afe0bdde68ecbe39cd7b797d74d793f2717350acfe8b083f`。
+- 本次为 post-closeout 功能增量，未重开三角色独立 GO_CLOSEOUT；1.2.0/1.2.1 的既有验收不自动覆盖 1.2.2。
+
 ## 1.2.1 上游技能同步（2026-12-05）
 
 - 上游：`https://github.com/Robin9989Law/llm-research`，revision `623493843eeed568a43cdb65c0037907dafc8dc0`，version `0.13.2`。
